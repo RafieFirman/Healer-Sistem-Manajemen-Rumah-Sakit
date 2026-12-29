@@ -2,8 +2,6 @@
 
 Aplikasi desktop sederhana untuk membantu proses administrasi layanan rumah sakit, mulai dari pendaftaran konsultasi, pengelolaan antrean, jadwal dokter, hingga pencatatan rekam medis. Proyek ini dikembangkan menggunakan **Python**, **Kivy**, dan **KivyMD**.
 
-> **Catatan:** Healer merupakan proyek pembelajaran/prototipe. Implementasi saat ini menggunakan penyimpanan lokal berbasis JSON dan belum dirancang untuk menangani data pasien atau operasional rumah sakit sungguhan.
-
 ## Gambaran Proyek
 
 Healer menyediakan antarmuka untuk dua jenis pengguna, yaitu pasien dan pegawai rumah sakit. Pasien dapat melihat daftar poli/dokter, membuat pendaftaran konsultasi, serta melihat riwayat konsultasi. Pegawai dapat memantau antrean, mengelola jadwal, dan menginput rekam medis.
