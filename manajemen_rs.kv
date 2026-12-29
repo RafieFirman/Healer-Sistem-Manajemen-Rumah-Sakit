@@ -1,0 +1,476 @@
+<LoginScreen>:
+    name: 'Login'
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: "30dp"
+        spacing: "18dp"
+
+        Widget:  # Spacer agar konten naik ke atas
+            size_hint_y: 0.1
+
+        MDLabel:
+            text: "🔐 Login / Registrasi"
+            halign: "center"
+            theme_text_color: "Custom"
+            text_color: 0.2, 0.6, 0.86, 1
+            font_style: "H4"
+            size_hint_y: None
+            height: self.texture_size[1] + dp(10)
+            padding: dp(10), 0
+
+        MDBoxLayout:
+            orientation: "vertical"
+            adaptive_height: True
+            size_hint_x: 0.5
+            pos_hint: {"center_x": 0.5}
+            spacing: 18
+
+            MDTextField:
+                id: username_input
+                hint_text: 'Username'
+                mode: "rectangle"
+                size_hint_y: None
+                height: "42dp"
+                radius: [24, 24, 24, 24]
+
+            MDTextField:
+                id: password_input
+                hint_text: 'Password'
+                password: True
+                mode: "rectangle"
+                size_hint_y: None
+                height: "42dp"
+                radius: [24, 24, 24, 24]
+
+            Spinner:
+                id: role_input
+                text: "Pilih Role"
+                values: ["pasien", "pegawai RS"]
+                size_hint_y: None
+                height: "42dp"
+
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: "10dp"
+            size_hint_x: 0.5
+            pos_hint: {"center_x": 0.5}
+            size_hint_y: None
+            height: "110dp"
+
+            MDRaisedButton:
+                text: "Login"
+                md_bg_color: 0.2, 0.6, 0.86, 1
+                size_hint_y: None
+                height: "45dp"
+                size_hint_x: 1
+                on_release: root.login(username_input.text, password_input.text)
+
+            MDRaisedButton:
+                text: "Sign Up"
+                md_bg_color: 0.4, 0.8, 0.4, 1
+                size_hint_y: None
+                height: "45dp"
+                size_hint_x: 1
+                on_release: root.create_account(username_input.text, password_input.text, role_input.text)
+
+        Widget:  # Spacer bawah agar proporsional
+            size_hint_y: 0.1
+
+
+
+<PasienMainScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 15
+        padding: 20
+
+        MDLabel:
+            text: 'Menu Utama Pasien'
+            halign: 'center'
+            font_style: 'H5'
+            theme_text_color: 'Custom'
+            text_color:  0.2, 0.6, 0.86, 1
+            size_hint_y: None
+            height: "40dp"
+
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: "36dp"
+            padding: [0, 0, 10, 0]  # Padding kanan agar tidak terlalu mepet
+
+            Widget:  # Spacer di kiri
+
+            MDRectangleFlatButton:
+                text: "← Kembali"
+                size_hint: None, None
+                size: "100dp", "36dp"
+                font_size: 14
+                text_color: 1, 1, 1, 1
+                md_bg_color: 0.2, 0.6, 0.86, 1
+                on_release: app.root.current = 'Login'
+
+        Widget:
+            size_hint_y: None
+            height: "10dp"
+
+        MDBoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: self.minimum_height
+            pos_hint: {'center_x': 0.5, 'center_y': 0.4}
+            spacing: "15dp"
+
+            MDRaisedButton:
+                text: 'Lihat daftar poli'
+                md_bg_color: 0.2, 0.6, 0.86, 1
+                pos_hint: {'center_x': 0.5}
+                size_hint_x: 0.7
+                height: "45dp"
+                on_release: app.root.current = 'daftar_poli'
+            MDRaisedButton:
+                text: 'Daftar konsultasi / kontrol'
+                md_bg_color: 0.2, 0.6, 0.86, 1
+                pos_hint: {'center_x': 0.5}
+                size_hint_x: 0.7
+                height: "45dp"
+                on_release: app.root.current = 'daftar_konsultasi'
+            MDRaisedButton:
+                text: 'Riwayat konsultasi'
+                md_bg_color: 0.2, 0.6, 0.86, 1
+                pos_hint: {'center_x': 0.5}
+                size_hint_x: 0.7
+                height: "45dp"
+                on_release: app.root.current = 'riwayat_konsultasi'
+
+        Widget:
+            size_hint_y: 0.1
+
+# ... (Define similar layouts for all other screens) ...
+
+<DaftarPoliScreen>:
+    name: "daftar_poli"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(10)
+
+        # App Bar
+        MDTopAppBar:
+            title: "Daftar Poli/Dokter"
+            left_action_items: [["arrow-left", lambda x: app.go_to_pasien_main_menu()]]
+
+        # Form Pencarian
+        MDBoxLayout:
+            orientation: "horizontal"
+            spacing: dp(10)
+            padding: [dp(10), dp(4), dp(10), dp(10)]
+            size_hint_y: None
+            height: dp(60)
+
+            MDTextField:
+                id: search_input
+                hint_text: "Cari dokter atau spesialisasi..."
+                mode: "rectangle"
+                size_hint_x: 0.78
+                multiline: False
+                
+
+            MDRaisedButton:
+                text: "🔍 Cari"
+                size_hint_x: 0.22
+                on_release: root.search_doctor(search_input.text)
+                md_bg_color: 0.2, 0.6, 0.86, 1
+                text_color: 1, 1, 1, 1
+                
+
+        MDLabel:
+            text: "Hasil Pencarian Dokter"
+            font_style: "Subtitle1"
+            halign: "left"
+            size_hint_y: None
+            height: dp(30)
+            padding_x: dp(15)
+            theme_text_color: "Secondary"
+            
+
+        ScrollView:
+            MDBoxLayout:
+                id: doctor_table_container
+                orientation: "vertical"
+                adaptive_height: True
+                padding: "10dp"
+                spacing: "10dp"
+
+
+<DaftarKonsulScreen>:
+    name: "daftar_konsul"
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: "Daftar Konsultasi"
+            elevation: 4
+            left_action_items: [["arrow-left", lambda x: app.go_to_pasien_main_menu()]]
+
+        ScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(16)
+                padding: dp(20)
+                adaptive_height: True
+
+                MDTextField:
+                    id: nama_pasien_input
+                    hint_text: "Nama Pasien"
+                    mode: "rectangle"
+
+                MDLabel:
+                    text: "Pilih Poli"
+                    halign: "left"
+                    theme_text_color: "Secondary"
+
+                MDDropDownItem:
+                    id: poli_spinner
+                    text: "Pilih Poli"
+                    on_release: root.open_poli_menu()
+
+                MDLabel:
+                    text: "Tanggal Konsultasi (YYYY-MM-DD)"
+                    halign: "left"
+                    theme_text_color: "Secondary"
+
+                MDTextField:
+                    id: date_input
+                    hint_text: "Contoh: 2025-06-15"
+                    mode: "rectangle"
+
+                MDLabel:
+                    text: "Pilih Jam"
+                    halign: "left"
+                    theme_text_color: "Secondary"
+
+                MDDropDownItem:
+                    id: time_spinner
+                    text: "Pilih Jam"
+                    on_release: root.open_time_menu()
+
+                MDLabel:
+                    text: "Keluhan"
+                    halign: "left"
+                    theme_text_color: "Secondary"
+
+                MDTextField:
+                    id: keluhan_input
+                    hint_text: "Keluhan Anda"
+                    mode: "rectangle"
+                    multiline: True
+                    size_hint_y: None
+                    height: dp(100)
+
+                MDRaisedButton:
+                    text: "Konfirmasi Konsultasi"
+                    md_bg_color: 0.2, 0.6, 0.86, 1
+                    size_hint_y: None
+                    height: dp(50)
+                    on_release: root.confirm_consultation()
+
+<RiwayatKonsulScreen>:
+    name: "riwayat_konsul_screen"
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: "Riwayat Konsultasi"
+            left_action_items: [["arrow-left", lambda x: app.go_to_pasien_main_menu()]]
+
+        MDScrollView:
+            MDBoxLayout:
+                id: history_list
+                orientation: "vertical"
+                padding: "8dp"
+                spacing: "10dp"
+                size_hint_y: None
+                height: self.minimum_height
+        
+<PegawaiMainScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 10
+        padding: 20
+
+        Label:
+            text: 'Menu Utama Pegawai'
+            font_size: 24
+
+        MDRectangleFlatButton:
+            text: "← Kembali"
+            pos_hint: {"center_x": 0.5}
+            size_hint: None, None
+            size: "100dp", "36dp"
+            font_size: 14
+            text_color: 1, 1, 1, 1
+            md_bg_color: 0.2, 0.6, 0.86, 1  # Warna biru muda
+            on_release: app.root.current = 'Login'
+
+        Button:
+            text: 'Lihat daftar antrean poli'
+            on_press: app.root.current = 'daftar_antrean'
+        Button:
+            text: 'Kelola jadwal poli'
+            on_press: app.root.current = 'kelola_jadwal'
+        Button:
+            text: 'Isi & Lihat Rekam Medis'
+            on_press: app.root.current = 'rekam_medis'
+
+<DaftarAntreanScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: '10dp'
+        spacing: '10dp'
+        canvas.before:
+            Color:
+                rgba: get_color_from_hex("#F6FFFC")
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        MDBoxLayout:  # Bar paling atas untuk tombol Back
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: '50dp'
+
+            MDRaisedButton:
+                text: "← Kembali"
+                md_bg_color: get_color_from_hex("#EF5350")
+                on_release:
+                    app.root.current = 'pegawai_main_menu'
+
+        MDBoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: '50dp'
+            spacing: '10dp'
+
+            MDRaisedButton:
+                id: poli_filter_btn
+                text: "Semua Poli"
+                md_bg_color: get_color_from_hex("#4BA3C7")
+                size_hint_x: 0.3
+                on_release: root.poli_menu.open() if root.poli_menu else None
+
+            MDTextField:
+                id: search_field
+                hint_text: "Cari nomor/nama pasien"
+                md_bg_color: get_color_from_hex("#4BA3C7")  
+                size_hint_x: 0.5
+                mode: "rectangle"
+                on_text_validate: root.search_antrean(self.text)
+
+            MDRaisedButton:
+                text: "Cari"
+                md_bg_color: get_color_from_hex("#4BA3C7")
+                size_hint_x: 0.2
+                on_release: root.search_antrean(root.ids.search_field.text)
+
+        BoxLayout:
+            id: table_container
+            orientation: 'vertical'
+
+        MDRaisedButton:
+            text: "Refresh"
+            on_release: root.refresh_table()
+
+
+<JadwalScreen>:
+    name: "jadwal_screen"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(10)
+        padding: dp(10)
+
+        MDTopAppBar:
+            title: "Manajemen Jadwal Dokter"
+            elevation: 4
+            left_action_items: [["arrow-left", lambda x: root.go_to_pegawai_menu()]]
+
+        MDCard:
+            size_hint_y: 1
+            elevation: 4
+            radius: [12, 12, 12, 12]
+            padding: 0  # hilangkan padding biar tabel maksimal
+
+            BoxLayout:
+                id: table_box
+                orientation: "vertical"
+                size_hint: 1, 1
+
+        MDRaisedButton:
+            text: "Tambah Jadwal Baru"
+            md_bg_color: 1, 0.67, 0, 1
+            on_release: root.open_add_schedule_popup()
+
+<PegawaiMainMenu>:
+    name: "pegawai_main_menu"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(20)
+        md_bg_color: 0.95, 0.95, 0.95, 1
+
+        MDTopAppBar:
+            title: "Menu Pegawai"
+            elevation: 4
+            md_bg_color: 0.2, 0.6, 0.86, 1
+            title_align: "center"
+
+        MDRaisedButton:
+            text: "Masuk Rekam Medis"
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = "rekam_medis_screen"
+
+<RekamMedisScreen>:
+    name: "rekam_medis_screen"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(16)
+        spacing: dp(12)
+        md_bg_color: 0.95, 0.95, 0.95, 1
+
+        MDTopAppBar:
+            title: "Data Rekam Medis"
+            elevation: 4
+            md_bg_color: 0.2, 0.6, 0.86, 1
+            title_align: "center"
+            left_action_items: [["arrow-left", lambda x: root.go_to_pegawai_menu()]]
+
+        MDCard:
+            radius: [12, 12, 12, 12]
+            elevation: 4
+            padding: dp(8)
+            size_hint_y: 0.6
+            md_bg_color: 1, 1, 1, 1
+
+            BoxLayout:
+                id: table_area
+
+        MDBoxLayout:
+            spacing: dp(10)
+            size_hint_y: None
+            height: dp(56)
+            pos_hint: {"center_x": 0.5}
+
+            MDRaisedButton:
+                text: "Refresh Tabel"
+                md_bg_color: 1, 0.67, 0, 1
+                on_release: root.load_table_data()
+
+            MDRaisedButton:
+                text: "Input Rekam Medis"
+                md_bg_color: 0.13, 0.54, 0.13, 1
+                on_release: root.show_input_dialog()

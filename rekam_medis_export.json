@@ -1,0 +1,34 @@
+[
+    {
+        "nama_pasien": "budi",
+        "keluhan": "sakit kepala",
+        "diagnosa": "kelelahan",
+        "obat": "paracetamol",
+        "tindakan": "pemeriksaan",
+        "tanggal": "2025-06-07"
+    },
+    {
+        "nama_pasien": "Daniel Steven",
+        "keluhan": "pusing",
+        "diagnosa": "kelelahan",
+        "obat": "paracetamol, vitamin",
+        "tindakan": "pemeriksaan",
+        "tanggal": "2025-06-07"
+    },
+    {
+        "nama_pasien": "dono",
+        "keluhan": "pilek",
+        "diagnosa": "flu",
+        "obat": "paracetamol, amocxilin",
+        "tindakan": "pemeriksaan",
+        "tanggal": "2025-06-07"
+    },
+    {
+        "nama_pasien": "dani",
+        "keluhan": "batuk",
+        "diagnosa": "radang tenggorokan",
+        "obat": "amocxilin, obat batuk",
+        "tindakan": "pemeriksaan",
+        "tanggal": "2025-07-06"
+    }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "nomor_antrean": "P001",
+    "nama_pasien": "Angga",
+    "poli": "Umum",
+    "dokter": "",
+    "tanggal": "2025-06-07",
+    "status_pembayaran": "Lunas",
+    "resep_obat": "Belum diisi"
+  },
+  {
+    "nomor_antrean": "P002",
+    "nama_pasien": "deni",
+    "poli": "Umum",
+    "dokter": "",
+    "tanggal": "2025-06-07",
+    "status_pembayaran": "Lunas",
+    "resep_obat": "Belum diisi"
+  },
+  {
+    "nomor_antrean": "",
+    "nama_pasien": "dono",
+    "poli": "",
+    "dokter": "",
+    "tanggal": "2025-06-07",
+    "status_pembayaran": "Lunas",
+    "resep_obat": "paracetamol, amocxilin"
+  },
+  {
+    "nomor_antrean": "",
+    "nama_pasien": "dani",
+    "poli": "",
+    "dokter": "",
+    "tanggal": "2025-07-06",
+    "status_pembayaran": "Lunas",
+    "resep_obat": "amocxilin, obat batuk"
+  }
+]
